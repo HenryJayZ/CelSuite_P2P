@@ -1,5 +1,25 @@
 # Changelog
 
+## [2612.31.0] - 2026-12-31
+
+### Android — Public-Release Overhaul (pure Kotlin)
+- **Branded startup & onboarding:** logo splash, 4-step first-run wizard with full Terms & Privacy text, decline/uninstall flow, About / Help / Legal screens.
+- **Liquid-glass Material 3 UI:** rewritten layouts, aurora backdrop, glass cards, vector icons and themed in-app Snackbar notices replacing every native Toast; no checkboxes (themed selector circles).
+- **Watch PC mirror:** H.264 (`CELH`, TCP 5564) decoded via `MediaCodec` to a Surface (SPS/PPS passed as `csd-0`/`csd-1`) with automatic MJPEG (`CELJ`, TCP 5563) fallback; direct touch or trackpad, keyboard forwarding, stereo audio loopback (UDP 5561), fit/fill, rotate and HUD hide/show.
+- **Virtual gamepad:** FPS / MOBA / Classic presets, WASD stick, hold-to-play keys and mouse buttons, opacity levels, edit mode (drag + pinch resize) persisted per preset.
+- **File hub:** Device / Received Vault / PC Share tabs; multi-select send, SAF folder zip upload, list + download PC-shared files (`FILE_LIST` / `FILE_GET`) into the vault; phone-side `TransferServer` answers the same protocol.
+- **Settings & linking:** all 8 ports editable and applied live, optional Shizuku wireless-ADB helper, persisted diagnostics logs.
+- **Branding:** app ID `HenryJayZ.CelSuite.P2P_Mirror`, label `Cel.P2P Mirror`, adaptive icon from `icon.webp` on `#120B24`, versionCode `26123100`, versionName `2612.31.0`.
+- **Release signing & tests:** signed APK verified with `apksigner` (v2, certificate SHA-256 `C6:D1:09:AA:C1:0B:A1:AC:E8:BE:C6:27:8C:EB:77:24:19:5F:2D:FD:D3:90:D2:EE:48:57:50:DE:5A:FF:0F:DC:4`); 24 JVM unit tests pass.
+- **⚠️ Migration:** `v2612.30.0` APK was debug-signed with an unavailable key — uninstall it once before installing `v2612.31.0`.
+- **Not exercised on hardware:** real `MediaCodec` decode, audio playback, clipboard policy, Quick Settings tile, Shizuku wireless ADB and multi-device networking still need a smoke test on a physical device (no device/emulator was attached to the build environment).
+
+## [2612.30.0] - 2026-12-30
+
+### PC — Rust GUI
+- Frameless liquid-glass egui shell with aurora wallpaper, particles, animated widgets and a Linux launcher.
+- Published Linux binary `CelSuite-P2P-v2612.30.0-linux-x86_64`; Rust protocol/media/input/audio/transfer core crates.
+
 ## [269.11.0] - 2026-09-03
 
 ### Ecosystem & Rebranding

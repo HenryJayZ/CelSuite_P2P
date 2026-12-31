@@ -4,11 +4,11 @@
 
 # CelSuite P2P Screen Mirroring
 
-**Bidirectional Zero-Lag Screen Mirroring: Phone ↔ PC, Multitouch Digitizer, Audio Loopback & Virtual Macros.**
+**Zero-Cable Wireless Android Mirroring, PC → Phone H.264/MJPEG Screen Streaming, Virtual Gamepad & File Hub.**
 
-[![Release](https://img.shields.io/github/v/release/HenryCarm/CelSuite_Scrcpy-Heartbeat?style=for-the-badge&color=2ecc71)](https://github.com/HenryCarm/CelSuite_Scrcpy-Heartbeat/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20Linux-blue?style=for-the-badge)](#-downloads--releases)
-[![GUI](https://img.shields.io/badge/GUI-PySide6%20LGPL-success?style=for-the-badge)](https://www.qt.io/qt-for-python)
+[![Release](https://img.shields.io/github/v/release/HenryJayZ/CelSuite_P2P?style=for-the-badge&color=2ecc71)](https://github.com/HenryJayZ/CelSuite_P2P/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Linux-blue?style=for-the-badge)](#-downloads--releases)
+[![UI](https://img.shields.io/badge/UI-Kotlin%20Material%203%20%2B%20Rust%20egui-2ecc71?style=for-the-badge)](#-downloads--releases)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
 
 <br/><br/>
@@ -23,73 +23,87 @@
 
 ## 🌟 Overview
 
-**CelSuite P2P Screen Mirroring** is a complete bidirectional display and control ecosystem:
-- **Phone → PC (Scrcpy Engine):** Ultra-fast wireless Android screen mirroring, hardware telemetry dashboard, bi-directional clipboard sync & high-speed file transfers.
-- **PC → Phone (Reverse Mirror):** Low-latency (<30ms) GPU-accelerated desktop streaming, full multi-touch digitizer injection on Windows & Linux, floating quick-switch controls, modular virtual keyboard/macro pads, and low-latency audio streaming.
+**CelSuite P2P Screen Mirroring** connects your Android phone and your PC directly over your local
+Wi-Fi or hotspot — no cables, no accounts, no cloud relay:
+
+- **Android client (pure Kotlin):** branded splash + first-run wizard with Terms & Privacy, liquid-glass Material 3 UI, live PC mirror with audio loopback, virtual gamepad and a 3-mode file hub.
+- **PC app (Rust + egui):** frameless liquid-glass desktop GUI with MJPEG (`CELJ`) / H.264 (`CELH`) mirror servers, UDP discovery/heartbeat, input injection, 48 kHz stereo audio streaming and a TCP file server.
 
 ---
 
 ## 📦 Downloads & Releases
 
-All desktop executables and mobile packages are built automatically in the cloud via GitHub Actions.
-
-👉 **[Download the Latest Release (v269.14.0)](https://github.com/HenryCarm/CelSuite_Scrcpy-Heartbeat/releases/latest)**
+👉 **[Download the Latest Release](https://github.com/HenryJayZ/CelSuite_P2P/releases/latest)**
 
 | Platform | Download Asset | Type | Description |
 | :--- | :--- | :--- | :--- |
-| 📱 **Android** | `ScrcpyHeartbeat-*.apk` | Mobile Client | Quick Settings Tile, heartbeat service & clipboard bridge |
-| 🪟 **Windows** | `CelSuite-Windows-Portable.exe` | Single File | Portable executable (zero install, double-click to run) |
-| 🪟 **Windows** | `CelSuite-Windows-Standalone.zip` | Standalone Folder | Unzip and run `main.exe` for instant cold-boot startup |
-| 🐧 **Linux** | `CelSuite-Linux-Portable.bin` | Single Binary | `chmod +x` and launch directly |
-| 🐧 **Linux** | `CelSuite-Linux-Standalone.zip` | Standalone Folder | Pre-packaged folder with all native Qt libraries |
+| 📱 **Android** | `CelSuite-P2P-v2612.31.0.apk` | Pure Kotlin client | Material 3 UI, H.264/MJPEG PC mirror, gamepad, audio loopback, file hub. Android 8.0+ |
+| 🐧 **Linux** | `CelSuite-P2P-v2612.30.0-linux-x86_64` | Rust desktop binary | `chmod +x` and launch — frameless egui GUI, mirror/file/input services |
+| 🪟 **Windows** | Build from source (`cargo`) | Rust desktop | Same Rust GUI; no prebuilt Windows asset is published yet |
+
+> ⚠️ **Android upgrade note:** the `v2612.30.0` APK was debug-signed with a key that is no
+> longer available. Uninstall the old app once before installing `v2612.31.0`; from then on
+> releases signed with the new release key update normally.
 
 ---
 
 ## ✨ Key Features
 
-- ⚡ **Zero-Cable Wireless Mirroring:** Automatically pairs your phone and PC over WiFi/Hotspot using UDP heartbeat packets.
-- 🎛️ **Quick Settings Tile:** Toggle wireless mirroring directly from your Android / Samsung One UI Quick Panel.
-- 📊 **Real-Time Hardware Telemetry:** Displays live battery %, temperature, device model, resolution, and wireless latency without lag.
-- 📋 **Bi-Directional Clipboard Sync:** Instant one-click clipboard transfer between Phone and PC.
-- 📁 **High-Speed File Transfer:** Drag-and-drop file transfers over local TCP socket (`port 5558`) with integrity verification.
-- 🪟 **Native Windows 10/11 Support:** Fully suppressed background subprocesses (`CREATE_NO_WINDOW`) — no flashing black command prompt windows!
-- 🛡️ **LGPL Compliance:** Built on PySide6 (The Qt Company's official LGPL framework).
+- 🖥️ **Watch your PC on your phone:** H.264 stream via `MediaCodec` (TCP 5564) with automatic MJPEG fallback (TCP 5563), direct touch or trackpad control, keyboard forwarding, fit/fill aspect and rotate.
+- 🎮 **Virtual gamepad:** FPS / MOBA / Classic presets, WASD stick, hold-to-play mouse/key buttons, opacity levels and a drag + pinch edit mode saved per preset.
+- 🔊 **Audio loopback:** stereo 48 kHz PCM from the PC over UDP 5561.
+- 🗂️ **File hub & Received Vault:** browse device storage, send files or zipped folders to the PC, list and download files the PC shares, and receive PC uploads into the vault.
+- 📋 **Two-way clipboard & UDP heartbeat:** automatic PC discovery on UDP 5557, heartbeat/clipboard on UDP 5556; input on UDP 5562.
+- 🎛️ **Quick Settings tile** and broadcast actions for clipboard/heartbeat toggles.
+- 🧩 **Optional Shizuku helper** for one-tap wireless ADB; the app works fully without it.
+- ⚙️ **Configurable ports:** all 8 ports editable in Settings with validation and live re-apply.
 
 ---
 
 ## 🚀 How It Works
 
 ```
-Phone (Android Client)                         PC (CelSuite Desktop)
+Phone (Kotlin Android client)                  PC (Rust CelSuite app)
        │                                                 │
-       ├──── UDP Heartbeat (Port 5556) ─────────────────>│  (Auto-Discovery)
-       │                                                 │
-       │<─── ADB Connect (Port 5555) ────────────────────┤  (Wireless Bridge)
-       │                                                 │
-       │<─── Scrcpy Video Stream ────────────────────────┤  (Ultra-Low Latency Mirroring)
-       │                                                 │
-       ├──── TCP File & Clipboard Transfer (Port 5558) ─>│  (Bi-Directional Sync)
+       │<── Discovery broadcast UDP 5557 ────────────────┤
+       │─── Heartbeat + clipboard UDP 5556 ─────────────>│
+       │<── Clipboard UDP 5556 ──────────────────────────┤
+       │<── H.264 TCP 5564 / MJPEG TCP 5563 ─────────────┤  (PC screen mirror)
+       │─── Input (touch/mouse/keys/macros) UDP 5562 ───>│
+       │<── Audio loopback PCM UDP 5561 ─────────────────┤
+       │─── Files & folders TCP 5558 (list/get/send) ───>│
+       │<── Wireless ADB TCP 5555 (optional) ────────────┤
 ```
 
 ---
 
 ## 🛠️ Quick Setup
 
-### 📱 Android Setup:
-1. Download and install `ScrcpyHeartbeat-*.apk`.
-2. Enable **Wireless Debugging** in Android Developer Options.
-3. *(Optional)* Add the **Scrcpy Tile** to your notification bar quick panel for instant toggling!
+### 📱 Android
+1. Download and install `CelSuite-P2P-v2612.31.0.apk` (Android 8.0+; uninstall `v2612.30.0` first if present).
+2. Accept the Terms & Privacy in the first-run wizard and keep both devices on the same Wi-Fi / hotspot.
+3. Open the PC app, start its **Mirror** server (H.264 or MJPEG), and optionally the **Input**, **File** and **Heartbeat** services.
+4. On the phone, enter the PC IP on Home if it is not discovered automatically, then open **Control → Watch PC**.
+5. *(Optional)* Add the **CelSuite Sync** Quick Settings tile.
 
-### 💻 PC Setup:
-1. Ensure `scrcpy` and `adb` are installed on your system (or in PATH).
-2. Launch `CelSuite-Windows-Portable.exe` (Windows) or `./CelSuite-Linux-Portable.bin` (Linux).
-3. Connect both devices to the same WiFi network or PC Mobile Hotspot — mirroring launches automatically!
+### 💻 PC (Linux binary)
+1. Download `CelSuite-P2P-v2612.30.0-linux-x86_64`, run `chmod +x` and launch it.
+2. Start discovery/heartbeat, file server, mirror server and input listener from the app.
+3. Keep the phone and PC on the same Wi-Fi network or PC hotspot.
+
+---
+
+## ✅ Verification & Known Limits (v2612.31.0)
+
+- **Verified:** 24 JVM unit tests pass, the release build passes, and the APK passes `apksigner verify` (v2) with release certificate SHA-256 `C6:D1:09:AA:C1:0B:A1:AC:E8:BE:C6:27:8C:EB:77:24:19:5F:2D:FD:D3:90:D2:EE:48:57:50:DE:5A:FF:0F:DC:4`.
+- **Not exercised here:** no physical Android device or emulator was attached to the build environment, so real `MediaCodec` decoding, audio playback, clipboard policy, Quick Settings tile, Shizuku wireless ADB and multi-device networking still need a quick smoke test on hardware.
+- **Source:** private repository `HenryJayZ/CelSuite_P2P_Source-Code`; this repository hosts public releases, docs and banners.
 
 ---
 
 ## 📜 Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for full version history and release notes.
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 ---
 
@@ -104,4 +118,3 @@ Distributed under the MIT License.
 <img src="banner_green.webp" alt="Cel Banner" width="100%" style="border-radius: 14px; max-width: 820px;" />
 
 </div>
-
