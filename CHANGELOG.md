@@ -1,5 +1,25 @@
 # Changelog
 
+## [2612.31.1] - 2026-12-31
+
+### Full-codebase audit hardening — Android + Rust
+- **Android (pure Kotlin, `2612.31.1` / `versionCode 26123101`):**
+  - Added `TrackpadScroller` (two-finger vertical scroll + right-click gestures) with 3 JVM tests; fixed missing trackpad state fields in `PcMirrorActivity`; reset terminal mirror/HUD state; hardened H.264 `MediaCodec` framing and SPS/PPS handling; capped mirror payloads at 8 MiB.
+  - Transfer sanitizer now truncates to 255 UTF-8 bytes on a code-point boundary (matching Rust and ext4 limits); overlong unterminated headers are rejected; 10 GiB cap and zip limits enforced; receives use atomic temp files and safe zip staging; pulls check free space; uploads read and validate `FILE_ACK` delivery receipts.
+  - Storage permissions cover Android 8–10 legacy prompt and Android 11+ All Files Access; removed exported `ClipboardReceiver` and unused manifest permissions; fixed folder-picker auto-open.
+  - Release builds fail hard if release signing secrets/keystore are missing (no silent debug signing) and lint runs with `abortOnError = true`; 31 JVM unit tests pass.
+- **Rust core/protocol/media (`celsuite-*`):**
+  - Atomic temp-file receives and pulls (existing targets survive failed transfers), 10 GiB cap on pulls, end-to-end `FILE_ACK` emit/read for files and folders, pre-connect cancellation checks.
+  - Zip extraction validates every entry (size + CRC) before touching disk and extracts through a staging directory without following pre-existing symlinks.
+  - Strict newline enforcement at the 4096-byte header cap; filename truncation uses 255 UTF-8 bytes; clipboard datagrams accept the full IPv4 payload (65,507 bytes) with send-size checks and per-sender heartbeat debounce; unique fsynced atomic settings saves.
+  - H.264 server creates the encoder before sending the `CELH` header, surfaces capture-source startup failures and counts one access unit per frame; input listener clamps socket timeouts and joins cleanly.
+- **Rust desktop app (`celsuite-p2p`, `2612.31.1`):**
+  - `MirrorClient::stop` joins its reader thread; control/terminal events are never dropped; failed streams release the client and clear stale textures; phone presence expires after 15 s; “Use IP” updates all host fields and persists.
+  - `auto_reconnect` now auto-starts background services on launch (relabelled), `logging_enabled` gates logging, folder zipping runs on a background thread, and ARM/unknown architectures no longer select x86_64 scrcpy assets.
+  - Docs/UI copy now states when port/codec/FPS changes take effect (restart the service/stream).
+- **Rust tests:** `cargo check --workspace` and `cargo test --workspace` pass — 334 tests (2 display-only ignored, 1 doc-test); Linux release binary built and smoke-launched under Xvfb.
+- **Known limits:** still no hardware smoke test for `MediaCodec`, `AudioTrack`, Android clipboard policy, Quick Settings tile, Shizuku wireless ADB, two-finger gestures, Windows/macOS builds or live phone↔PC networking. PC clipboard access remains synchronous on the UI thread.
+
 ## [2612.31.0] - 2026-12-31
 
 ### Android — Public-Release Overhaul (pure Kotlin)
