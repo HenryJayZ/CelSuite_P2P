@@ -1,5 +1,23 @@
 # Changelog
 
+## [2612.31.2] - 2026-12-31
+
+### Features & hardening
+- **Android (`2612.31.2` / `versionCode 26123102`):**
+  - Two-finger pinch zoom (up to 4x) + pan in the PC mirror view (`MirrorViewport` + 4 JVM tests); touch coordinates stay accurate because the SurfaceView bounds/translation track the viewport. Fit/Fill, rotate, resolution changes and reconnects reset zoom.
+  - Failed or cancelled uploads/downloads now keep their last action and show a **Retry** button in the transfer card.
+  - Help/About copy and version strings updated; 35 JVM unit tests pass.
+- **Rust desktop (`2612.31.2`):**
+  - Clipboard `arboard` reads/writes and UDP pushes moved to a background worker thread (`clipboard_worker.rs`), keeping the UI responsive.
+  - Transfer page retries failed/cancelled queue items with one click; failed folder archives are retained until retry/clear.
+  - Mirror server card gains an `xcap` monitor picker (named displays, Refresh, headless fallback) and stream stats now report connected viewers.
+  - Linux release binary rebuilt; `cargo test --workspace` passes 337 tests (2 display-only ignored, 1 doc-test).
+- **Testing & CI:**
+  - New `tools/virtual_phone.py` fake-phone harness (stdlib only) exercises real PC sockets. End-to-end smoke passed against the release PC app under Xvfb for heartbeat, `FILE_SEND`/`FILE_ACK`, `FILE_LIST`, byte-identical `FILE_GET`, `FOLDER_SEND`/`FILE_ACK`, and both `CELH` H.264 and `CELJ` MJPEG mirror streams.
+  - New `docs/HARDWARE_SMOKE_TEST.md` with the harness guide, physical-device matrix and emulator research notes.
+  - New cross-platform Rust CI workflow passed on Linux (workspace tests under Xvfb + release build), macOS (release build) and Windows x86_64 (release build). Windows CI caught and fixed a real accepted-socket non-blocking inheritance bug (WSAEWOULDBLOCK 10035) and idle shutdown polling in `FileServer`. The optional KVM-backed Android API 34 emulator launch-smoke workflow also passed (app process alive, `WizardActivity` displayed, no `FATAL EXCEPTION`).
+- **Still not hardware-tested:** physical-device `MediaCodec`, `AudioTrack`, Android clipboard policy, Quick Settings tile, Shizuku, gestures and live phone↔PC networking.
+
 ## [2612.31.1] - 2026-12-31
 
 ### Full-codebase audit hardening — Android + Rust
